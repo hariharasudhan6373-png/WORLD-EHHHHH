@@ -1,0 +1,1113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9e5f1">
+<title>Bavana's Little Universe ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --pink: #e99cbd;
+  --deep: #bd719d;
+  --purple: #a58acb;
+  --text: #70516f;
+  --white: rgba(255,255,255,.88);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg,#fff0f5,#f0e7ff,#ffeaf2);
+  overflow-x: hidden;
+}
+
+h1,h2,h3 {
+  font-family: 'Playfair Display',serif;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid #a58acb;
+  outline-offset: 4px;
+}
+
+.hero {
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 760px;
+  position: relative;
+  z-index: 1;
+  animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-icon {
+  font-size: 65px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(40px,8vw,75px);
+  color: #bd719d;
+  margin-bottom: 15px;
+}
+
+.hero h2 {
+  font-size: clamp(22px,4vw,32px);
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 2;
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+.primary-btn {
+  background: linear-gradient(120deg,#df91b7,#aa91d3);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 40px;
+  font-size: 16px;
+  box-shadow: 0 8px 25px #bd719d44;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px #bd719d66;
+}
+
+section {
+  padding: 75px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  color: #bd719d;
+  font-size: clamp(28px,5vw,40px);
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  line-height: 1.8;
+}
+
+.feeling-area,
+.garden,
+.breathing-box,
+.hug-area {
+  max-width: 850px;
+  margin: auto;
+  background: var(--white);
+  border-radius: 30px;
+  padding: 35px 20px;
+  box-shadow: 0 10px 35px #b58bb522;
+  text-align: center;
+}
+
+.feeling-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.feeling-buttons button {
+  background: #f9e3ef;
+  color: #9d628d;
+  border: 1px solid #f1c8df;
+  border-radius: 30px;
+  padding: 13px 19px;
+  font-size: 15px;
+  transition: .25s;
+}
+
+.feeling-buttons button:hover {
+  background: #e9c5e1;
+  transform: translateY(-3px);
+}
+
+#feelingResult,
+#flowerMessage {
+  background: #fff4f8;
+  border-radius: 18px;
+  padding: 20px;
+  line-height: 1.9;
+  min-height: 70px;
+}
+
+.rooms {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 22px;
+}
+
+.room-card {
+  background: var(--white);
+  padding: 30px 23px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 8px 25px #a58acb20;
+  transition: .3s;
+  border: 1px solid white;
+}
+
+.room-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px #a58acb35;
+}
+
+.room-icon {
+  font-size: 42px;
+  margin-bottom: 18px;
+}
+
+.room-card h3 {
+  font-size: 22px;
+  color: #bd719d;
+  margin-bottom: 12px;
+}
+
+.room-card p {
+  line-height: 1.8;
+  min-height: 55px;
+  font-size: 14px;
+}
+
+.room-card button {
+  margin-top: 20px;
+  background: #e8c2dc;
+  color: #815477;
+  padding: 12px 23px;
+  border-radius: 30px;
+}
+
+.room-card button:hover {
+  background: #dca7ca;
+}
+
+.flowers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.flower {
+  background: #fff1f7;
+  border-radius: 50%;
+  width: 75px;
+  height: 75px;
+  font-size: 37px;
+  transition: .3s;
+}
+
+.flower:hover {
+  transform: scale(1.2) rotate(10deg);
+}
+
+.breathing-circle {
+  width: 140px;
+  height: 140px;
+  margin: 35px auto;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#f3bad8,#c8b4ed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 17px;
+  transition: transform 4s ease-in-out;
+}
+
+.breathing-circle.grow {
+  transform: scale(1.4);
+}
+
+#breathText {
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+.hug-emoji {
+  font-size: 85px;
+  margin: 20px;
+}
+
+.hug-message {
+  font-size: 18px;
+  line-height: 2;
+  margin: 20px auto;
+  max-width: 550px;
+}
+
+.hug-button {
+  background: #d99cbe;
+  color: white;
+  border-radius: 35px;
+  padding: 15px 27px;
+  font-size: 16px;
+}
+
+.final-room {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  background: linear-gradient(135deg,#fff7fb,#f0e6ff);
+  border: 1px solid white;
+  border-radius: 35px;
+  padding: 45px 25px;
+  box-shadow: 0 15px 40px #a58acb30;
+}
+
+.final-room h2 {
+  color: #bd719d;
+  font-size: clamp(29px,5vw,42px);
+  margin-bottom: 20px;
+}
+
+.final-room p {
+  line-height: 2;
+  font-size: 17px;
+  white-space: pre-line;
+}
+
+.final-room .final-highlight {
+  font-family: 'Playfair Display',serif;
+  font-size: 22px;
+  color: #bd719d;
+  margin: 25px 0;
+}
+
+footer {
+  padding: 75px 20px;
+  text-align: center;
+  line-height: 2;
+  position: relative;
+  z-index: 1;
+}
+
+footer h2 {
+  color: #bd719d;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.signature {
+  margin-top: 30px;
+  font-family: 'Playfair Display',serif;
+  font-size: 25px;
+  color: #bd719d;
+}
+
+/* Room popup */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #46314d99;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: linear-gradient(135deg,#fff1f7,#f0e9ff);
+  max-width: 600px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 40px 25px;
+  border-radius: 30px;
+  text-align: center;
+  animation: appear .5s ease;
+}
+
+.modal-content h2 {
+  color: #bd719d;
+  margin-bottom: 22px;
+  font-size: 29px;
+}
+
+.modal-content p {
+  line-height: 2;
+  font-size: 17px;
+  white-space: pre-line;
+}
+
+.close-btn {
+  background: #d99cbe;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 25px;
+  margin-top: 25px;
+}
+
+/* Floating hearts */
+
+.heart {
+  position: fixed;
+  bottom: -35px;
+  pointer-events: none;
+  animation: floatUp 9s linear forwards;
+  z-index: 0;
+  opacity: .45;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:600px) {
+  section {
+    padding: 55px 15px;
+  }
+
+  .room-card {
+    padding: 25px 18px;
+  }
+
+  .hero {
+    min-height: 90vh;
+  }
+
+  .final-room {
+    padding: 35px 18px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME SCREEN -->
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-icon">🌷 💗 🌙</div>
+
+    <h1>Bavana Mahhh</h1>
+
+    <h2>Welcome to Your Little Universe</h2>
+
+    <p>
+      I made this little universe just for you.
+      A place where you can forget the noise outside
+      for a moment, breathe peacefully and remember
+      how much you are loved.
+      <br><br>
+      No pressure. No expectations.
+      Just you, and a little world full of love.
+    </p>
+
+    <button class="primary-btn" onclick="goTo('feelings')">
+      Enter Your Universe ✨
+    </button>
+  </div>
+</header>
+
+<!-- FEELINGS CHECK-IN -->
+
+<section id="feelings">
+  <div class="section-heading">
+    <h2>How Is Your Heart Today? 🌸</h2>
+    <p>Whatever the answer is, it's okay.</p>
+  </div>
+
+  <div class="feeling-area">
+    <h3>Tell me how you're feeling...</h3>
+
+    <div class="feeling-buttons">
+      <button onclick="chooseFeeling('tired')">I'm tired 🥺</button>
+      <button onclick="chooseFeeling('sad')">I'm sad 🌧️</button>
+      <button onclick="chooseFeeling('hug')">I need a hug 🫂</button>
+      <button onclick="chooseFeeling('overthinking')">I'm overthinking 💭</button>
+      <button onclick="chooseFeeling('okay')">I'm okay 🌷</button>
+    </div>
+
+    <div id="feelingResult">
+      Whatever you feel today, you don't have to hide it. ❤️
+    </div>
+  </div>
+</section>
+
+<!-- SIX ROOMS -->
+
+<section id="rooms">
+  <div class="section-heading">
+    <h2>Little Places Made Just for You 💗</h2>
+    <p>Six rooms, six reminders of how special you are.</p>
+  </div>
+
+  <div class="rooms">
+
+    <div class="room-card">
+      <div class="room-icon">🌧️</div>
+      <h3>When the World Feels Too Heavy</h3>
+      <p>A peaceful place where you can stop, breathe and rest.</p>
+      <button onclick="openRoom(0)">Open This Room</button>
+    </div>
+
+    <div class="room-card">
+      <div class="room-icon">🌷</div>
+      <h3>Your Little Flower Garden</h3>
+      <p>A garden full of beautiful reminders about you.</p>
+      <button onclick="openRoom(1)">Open This Room</button>
+    </div>
+
+    <div class="room-card">
+      <div class="room-icon">🕊️</div>
+      <h3>If I Could Take Away Your Worries</h3>
+      <p>A reminder that you don't have to carry everything alone.</p>
+      <button onclick="openRoom(2)">Open This Room</button>
+    </div>
+
+    <div class="room-card">
+      <div class="room-icon">💗</div>
+      <h3>If I Could Show You Through My Eyes</h3>
+      <p>How I see you, admire you and how precious you are.</p>
+      <button onclick="openRoom(3)">Open This Room</button>
+    </div>
+
+    <div class="room-card">
+      <div class="room-icon">🫂</div>
+      <h3>A Thousand Little Hugs</h3>
+      <p>For every moment when you need a little extra love.</p>
+      <button onclick="openRoom(4)">Open This Room</button>
+    </div>
+
+    <div class="room-card">
+      <div class="room-icon">🌙</div>
+      <h3>Until I Can Hold You Again</h3>
+      <p>A letter about the distance, the missing and the day I'll be beside you.</p>
+      <button onclick="openRoom(5)">Open This Room</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- FLOWER GARDEN -->
+
+<section>
+  <div class="section-heading">
+    <h2>Bavana's Little Flower Garden 🌸</h2>
+    <p>Touch a flower. Each one has a little message for you.</p>
+  </div>
+
+  <div class="garden">
+    <div class="flowers">
+      <button class="flower" onclick="flowerClick(0)" aria-label="Flower one">🌷</button>
+      <button class="flower" onclick="flowerClick(1)" aria-label="Flower two">🌸</button>
+      <button class="flower" onclick="flowerClick(2)" aria-label="Flower three">🌻</button>
+      <button class="flower" onclick="flowerClick(3)" aria-label="Flower four">🌹</button>
+      <button class="flower" onclick="flowerClick(4)" aria-label="Flower five">🌼</button>
+      <button class="flower" onclick="flowerClick(5)" aria-label="Flower six">🪻</button>
+    </div>
+
+    <div id="flowerMessage" aria-live="polite">
+      Pick any flower, my love. 🌷
+    </div>
+  </div>
+</section>
+
+<!-- BREATHING EXERCISE -->
+
+<section>
+  <div class="section-heading">
+    <h2>A Little Peace for Your Mind 🌙</h2>
+    <p>Whenever everything feels overwhelming, take a small pause.</p>
+  </div>
+
+  <div class="breathing-box">
+    <h3>Let's breathe together.</h3>
+
+    <div class="breathing-circle" id="breathingCircle">
+      Breathe
+    </div>
+
+    <p id="breathText">
+      Take a comfortable breath. There is no rush.
+    </p>
+
+    <button class="primary-btn" id="breathButton" onclick="startBreathing()">
+      Start Breathing 🌷
+    </button>
+  </div>
+</section>
+
+<!-- HUG SECTION -->
+
+<section>
+  <div class="section-heading">
+    <h2>Unlimited Hugs for My Girl 🫂</h2>
+    <p>One button. A million hugs.</p>
+  </div>
+
+  <div class="hug-area">
+    <div class="hug-emoji" id="hugEmoji">🫂</div>
+
+    <p class="hug-message" id="hugMessage">
+      If I were beside you right now, I'd give you the warmest hug.
+    </p>
+
+    <button class="hug-button" onclick="giveHug()">
+      Send Me a Hug ❤️
+    </button>
+  </div>
+</section>
+
+<!-- FINAL LOVE LETTER -->
+
+<section id="finalLetter">
+  <div class="section-heading">
+    <h2>One Last Letter for You 💌</h2>
+    <p>Something I want you to know, always.</p>
+  </div>
+
+  <div class="final-room">
+    <div style="font-size:55px;margin-bottom:20px">🌙 💗 🌷</div>
+
+    <h2>Until I Can Hold You Again</h2>
+
+    <p>My Bavana... ❤️
+
+Do you know how much I miss you?
+
+Sometimes I wish I could just close my eyes, travel all the distance between us and be beside you.
+
+I miss the little things.
+I miss seeing your face.
+I miss your smile.
+I miss talking to you.
+I miss those moments when even doing nothing feels special because you're there.
+
+There are days when I wish I could stop everything, come to you, hold your hands and look into your eyes.
+
+I don't want to comfort you only through a screen.
+I don't want to send hugs through messages.
+I don't want every beautiful moment to end with saying goodbye.
+
+I want to be there.
+
+One day, when you're stressed, I'll sit beside you.
+When you're tired, you can rest on my shoulder.
+When you feel sad, I'll hold you close.
+And when you're happy, I'll be right there, smiling with you.
+
+I dream about those ordinary moments more than you know.
+
+I don't know how many days are left until that happens, but I know how much I look forward to it.
+
+Until then, whenever you miss me, remember that somewhere, I'm wishing for the same thing.
+
+I don't just miss talking to you, Bavana. I miss being with you.
+
+I wish the distance between us was just one hug away.
+
+Until that day comes, take care of yourself for me.
+
+I love you, and I miss you more than these words can ever explain.</p>
+
+    <div class="final-highlight">
+      One day, I won't have to say "I wish you were here."
+      <br>
+      I'll be right beside you. ❤️
+    </div>
+
+    <p>Forever, from your comrade.</p>
+
+    <div class="signature">
+      YOUR COMRADE ❤️
+    </div>
+
+    <p style="margin-top:15px;font-size:14px">With love, Hari.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div style="font-size:55px;margin-bottom:20px">💗 🌷 💗</div>
+
+  <h2>Thank You for Being You</h2>
+
+  <p>
+    You don't have to be perfect.<br>
+    You don't have to be happy every day.<br>
+    You don't have to hide your tears.<br>
+    You deserve love on every kind of day.
+    <br><br>
+    This little universe will always remind you
+    how precious you are.
+  </p>
+
+  <div class="signature">
+    With all my love,<br>
+    Hari ❤️
+  </div>
+
+  <p style="margin-top:20px">
+    Made with love, just for Bavana. 🌙
+  </p>
+</footer>
+
+<!-- ROOM POPUP -->
+
+<div class="modal" id="roomModal" role="dialog"
+     aria-modal="true" aria-labelledby="modalTitle"
+     onclick="closeOutside(event)">
+
+  <div class="modal-content">
+    <div style="font-size:45px;margin-bottom:20px" id="modalEmoji">💗</div>
+
+    <h2 id="modalTitle"></h2>
+
+    <p id="modalText"></p>
+
+    <button class="close-btn" onclick="closeRoom()">
+      Return to My Universe ❤️
+    </button>
+  </div>
+</div>
+
+<script>
+
+// SCROLL TO SECTION
+
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// FEELINGS CHECK-IN
+
+const feelingMessages = {
+  tired: "My love, you deserve rest. You don't have to finish everything today. Take your time. Your peace matters more than a perfect day. ❤️",
+
+  sad: "It's okay to feel sad, Bavana. You don't need to pretend to be happy. Your feelings matter, and you deserve someone who listens without judging. 🌷",
+
+  hug: "Come here, my girl. Imagine me giving you the longest, warmest hug. No questions, no pressure. Just a hug. 🫂❤️",
+
+  overthinking: "Hey Bavana, take one moment at a time. Not every problem needs an answer right now. Give your mind a little rest. You deserve peace too. 💗",
+
+  okay: "I'm happy you are having an okay moment, my love. Enjoy the little things. You deserve beautiful days and peaceful nights. 🌸"
+};
+
+function chooseFeeling(type) {
+  document.getElementById("feelingResult").innerText =
+    feelingMessages[type];
+}
+
+// ALL SIX ROOMS
+
+const roomData = [
+  {
+    emoji: "🌧️",
+    title: "When the World Feels Too Heavy",
+    text: `Hey, my Bavana...
+
+Take a little pause here.
+
+You don't have to solve every problem today.
+You don't have to answer every question.
+You don't have to make everyone happy.
+
+If today was difficult, it's okay.
+If you feel exhausted, it's okay.
+If you don't feel like talking, that's okay too.
+
+Close your eyes for a moment.
+Relax your shoulders.
+Take a gentle breath.
+
+You are allowed to rest.
+You are allowed to take your time.
+You are allowed to be human.
+
+I wish I could sit beside you quietly and hold your hand.
+
+No pressure, my love.
+Just breathe. ❤️`
+  },
+
+  {
+    emoji: "🌷",
+    title: "Your Little Flower Garden",
+    text: `Welcome to your garden, my beautiful girl.
+
+Every flower here reminds me of something beautiful about you.
+
+Your kindness.
+Your little smile.
+Your beautiful heart.
+Your strength, even when you don't notice it.
+
+But remember something...
+
+You don't have to bloom every day.
+
+Even flowers need rain.
+Even flowers need rest.
+And they are still beautiful.
+
+You are precious on your best days.
+You are precious on your worst days.
+You are precious on every ordinary day.
+
+Never measure your worth by how much you accomplish.
+
+You are enough, Bavana. 🌸`
+  },
+
+  {
+    emoji: "🕊️",
+    title: "If I Could Take Away Your Worries",
+    text: `My Bavana...
+
+If I could, I would collect every worry that makes your heart heavy.
+
+I would replace every stressful thought with a peaceful moment.
+
+I cannot promise that life will always be easy.
+I cannot promise that every problem will disappear.
+
+But I can promise that your feelings matter to me.
+
+You can tell me when things are difficult.
+You can cry when you need to.
+You can be quiet when words are difficult.
+
+I don't need you to pretend everything is perfect.
+
+I want to understand you.
+I want to listen to you.
+I want to grow with you.
+
+You don't have to face every difficult moment pretending to be strong. ❤️`
+  },
+
+  {
+    emoji: "💗",
+    title: "If I Could Show You Through My Eyes",
+    text: `I wish you could borrow my eyes for just one minute.
+
+You would see a girl who is incredibly special to me.
+
+You would see beauty in the little things you do.
+
+You would understand why your smile makes my day better.
+
+You would see someone whose presence means more than she knows.
+
+You might notice things about yourself that you have forgotten.
+
+Your kindness.
+Your efforts.
+Your courage.
+Your beautiful heart.
+
+And maybe, just maybe, you would be a little kinder to yourself.
+
+Because the girl I see is someone truly precious.
+
+I love you, Bavana. ❤️`
+  },
+
+  {
+    emoji: "🫂",
+    title: "A Thousand Little Hugs",
+    text: `Here are a thousand little hugs for you.
+
+One for the mornings when you wake up tired.
+
+One for the evenings when everything feels too much.
+
+One for the moments when you overthink.
+
+One for the tears you cannot explain.
+
+One for every time you feel like nobody understands.
+
+One for the days when you need reassurance.
+
+And one more simply because you are my favourite person.
+
+If I could, I would hold your hand and remind you:
+
+You matter.
+Your happiness matters.
+Your peace matters.
+Your dreams matter.
+
+And you are deeply loved.
+
+Sending you the biggest hug, Bavana. 🫂❤️`
+  },
+
+  {
+    emoji: "🌙",
+    title: "Until I Can Hold You Again",
+    text: `My Bavana... ❤️
+
+Do you know how much I miss you?
+
+Sometimes I wish I could just close my eyes, travel all the distance between us and be beside you.
+
+I miss the little things.
+I miss seeing your face.
+I miss your smile.
+I miss talking to you.
+I miss those moments when even doing nothing feels special because you're there.
+
+There are days when I wish I could stop everything, come to you, hold your hands and look into your eyes.
+
+I don't want to comfort you only through a screen.
+I don't want to send hugs through messages.
+I don't want every beautiful moment to end with saying goodbye.
+
+I want to be there.
+
+One day, when you're stressed, I'll sit beside you.
+When you're tired, you can rest on my shoulder.
+When you feel sad, I'll hold you close.
+And when you're happy, I'll be right there, smiling with you.
+
+I dream about those ordinary moments more than you know.
+
+I don't know how many days are left until that happens, but I know how much I look forward to it.
+
+Until then, whenever you miss me, remember that somewhere, I'm wishing for the same thing.
+
+I don't just miss talking to you, Bavana. I miss being with you.
+
+I wish the distance between us was just one hug away.
+
+Until that day comes, take care of yourself for me.
+
+I love you, and I miss you more than these words can ever explain.
+
+One day, I won't have to say "I wish you were here."
+I'll be right beside you. ❤️
+
+Forever, from your comrade.
+
+YOUR COMRADE ❤️`
+  }
+];
+
+function openRoom(index) {
+  const room = roomData[index];
+
+  document.getElementById("modalEmoji").innerText = room.emoji;
+  document.getElementById("modalTitle").innerText = room.title;
+  document.getElementById("modalText").innerText = room.text;
+
+  document.getElementById("roomModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeRoom() {
+  document.getElementById("roomModal").classList.remove("show");
+  document.body.style.overflow = "auto";
+}
+
+function closeOutside(event) {
+  if (event.target.id === "roomModal") {
+    closeRoom();
+  }
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeRoom();
+});
+
+// FLOWER MESSAGES
+
+const flowerMessages = [
+  "🌷 You are beautiful, even on the days you don't feel beautiful.",
+  "🌸 Your kindness makes this world a little softer.",
+  "🌻 You deserve happiness that doesn't come with stress.",
+  "🌹 You are worthy of love without having to earn it.",
+  "🌼 Your little efforts matter more than you realise.",
+  "🪻 You deserve the same care you give to others."
+];
+
+function flowerClick(index) {
+  document.getElementById("flowerMessage").innerText =
+    flowerMessages[index];
+}
+
+// BREATHING EXERCISE
+
+let breathingTimer = null;
+let breathingRunning = false;
+
+function startBreathing() {
+  const circle = document.getElementById("breathingCircle");
+  const text = document.getElementById("breathText");
+  const button = document.getElementById("breathButton");
+
+  if (breathingRunning) {
+    clearInterval(breathingTimer);
+    breathingRunning = false;
+    circle.classList.remove("grow");
+    circle.innerText = "Breathe";
+    text.innerText = "Take a comfortable breath. There is no rush.";
+    button.innerText = "Start Breathing 🌷";
+    return;
+  }
+
+  breathingRunning = true;
+  button.innerText = "Stop Exercise";
+
+  let step = 0;
+
+  const phases = [
+    {
+      label: "Breathe in...",
+      message: "Gently breathe in for 4 seconds.",
+      grow: true,
+      duration: 4000
+    },
+    {
+      label: "Breathe out...",
+      message: "Slowly breathe out for 6 seconds.",
+      grow: false,
+      duration: 6000
+    }
+  ];
+
+  function nextPhase() {
+    const phase = phases[step % 2];
+
+    circle.innerText = phase.label;
+    text.innerText = phase.message;
+
+    if (phase.grow) {
+      circle.classList.add("grow");
+    } else {
+      circle.classList.remove("grow");
+    }
+
+    step++;
+
+    breathingTimer = setTimeout(nextPhase, phase.duration);
+  }
+
+  nextPhase();
+}
+
+// HUG BUTTON
+
+let hugCount = 0;
+
+const hugMessages = [
+  "One warm hug for my favourite girl. ❤️",
+  "A hug for your tired heart. 🫂",
+  "A hug for every little worry. 🌷",
+  "A hug that says you are loved. 💗",
+  "Another hug because one is never enough! 🥰",
+  "Imagine me holding your hand right now. ❤️",
+  "A million hugs for my Bavana! 🌸"
+];
+
+function giveHug() {
+  hugCount++;
+
+  document.getElementById("hugEmoji").innerText =
+    hugCount % 2 === 0 ? "🤗" : "🫂";
+
+  document.getElementById("hugMessage").innerText =
+    hugMessages[(hugCount - 1) % hugMessages.length];
+
+  for (let i = 0; i < 5; i++) {
+    createHeart();
+  }
+}
+
+// FLOATING HEARTS
+
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerText = ["💗","💕","🌸","❤️","✨"][
+    Math.floor(Math.random() * 5)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 1800);
+
+</script>
+
+</body>
+</html>
